@@ -308,11 +308,12 @@
       transform: translateY(-2px);
     }
 
-    .portrait-frame {
-      position: relative;
-      width: min(100%, 30rem);
-      margin-inline: auto;
-    }
+ .portrait-frame {
+  position: relative;
+  width: min(100%, 23rem);
+  margin-inline: auto;
+  justify-self: end;
+}
 
     .portrait-frame::before {
       content: "";
@@ -326,15 +327,16 @@
       background: var(--mauve);
     }
 
-    .headshot {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      object-fit: cover;
-      object-position: center 24%;
-    }
+.headshot {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  object-fit: cover;
+  object-position: center 24%;
+}
 
     .role-strip {
       border-top: 1px solid var(--border);
@@ -688,10 +690,10 @@
         order: 1;
       }
 
-      .portrait-frame {
-        order: 2;
-        width: min(100%, 29rem);
-      }
+.portrait-frame {
+  order: 2;
+  width: min(78vw, 20rem);
+  justify-self: center;
 
       .about-grid {
         grid-template-columns: 1fr;
