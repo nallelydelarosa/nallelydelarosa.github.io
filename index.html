@@ -310,34 +310,34 @@
 
 .portrait-frame {
   position: relative;
-  width: min(100%, 23rem);
-  aspect-ratio: 4 / 5;
+  width: min(100%, 20rem);
   margin-inline: auto;
   justify-self: end;
-  overflow: hidden;
+}
+
+.portrait-frame::before {
+  content: "";
+  position: absolute;
+  right: -1.25rem;
+  bottom: -1.25rem;
+  z-index: 0;
+  width: 78%;
+  height: 78%;
+  border-radius: var(--radius);
+  background: var(--mauve);
+}
+
+.headshot {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-}
-
-    .portrait-frame::before {
-      content: "";
-      position: absolute;
-      right: -1.25rem;
-      bottom: -1.25rem;
-      z-index: -1;
-      width: 78%;
-      height: 78%;
-      border-radius: var(--radius);
-      background: var(--mauve);
-    }
-
-.headshot {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 75%;
 }
 
     .role-strip {
@@ -834,7 +834,7 @@
         </div>
 
         <div class="portrait-frame">
-          <img class="headshot" src="your-headshot-1.jpg" alt="Professional headshot of Nallely De La Rosa" width="800" height="1000">
+          <img class="headshot" src="headshot_2026.jpg" alt="Professional headshot of Nallely De La Rosa" width="800" height="1000">
         </div>
       </div>
     </section>
