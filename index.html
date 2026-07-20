@@ -801,6 +801,78 @@
         animation-iteration-count: 1 !important;
       }
     }
+@media (max-width: 62rem) {
+  .hero-grid,
+  .about-grid,
+  .theme-grid,
+  .work-grid,
+  .policy-grid,
+  .lower-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .theme-grid,
+  .work-grid,
+  .policy-grid {
+    gap: 1rem;
+  }
+
+  .theme,
+  .work-card,
+  .policy-card {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .lower-grid {
+    gap: 3rem;
+  }
+
+  .contact-panel {
+    padding-top: 2.5rem;
+    padding-left: 0;
+    border-top: 1px solid var(--border);
+    border-left: 0;
+  }
+
+  .portrait-frame {
+    width: min(100%, 24rem);
+    justify-self: center;
+    margin-top: 1rem;
+  }
+}
+
+@media (max-width: 44rem) {
+  .container {
+    width: min(calc(100% - 2rem), var(--content));
+  }
+
+  .theme,
+  .work-card,
+  .policy-card {
+    padding: 1.5rem;
+  }
+
+  .theme h3,
+  .work-card h3,
+  .policy-card h3 {
+    overflow-wrap: anywhere;
+  }
+
+  .method-list {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading h2,
+  .about-grid h2 {
+    font-size: clamp(2.25rem, 12vw, 3.25rem);
+  }
+
+  .contact-panel {
+    overflow-wrap: anywhere;
+  }
+}
+      
   </style>
 </head>
 
