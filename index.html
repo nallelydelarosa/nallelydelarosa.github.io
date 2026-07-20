@@ -234,12 +234,12 @@
       padding-bottom: clamp(4rem, 7vw, 6rem);
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.9fr);
-      align-items: center;
-      gap: clamp(3rem, 7vw, 6.5rem);
-    }
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24rem;
+  align-items: start;
+  gap: 4rem;
+}
 
     .eyebrow {
       margin-bottom: 1.25rem;
@@ -309,14 +309,14 @@
     }
 
 .portrait-frame {
-  width: min(100%, 18rem);
+  width: 24rem;
   aspect-ratio: 1 / 1;
-  justify-self: end;
+  justify-self: center;
+  margin-top: 2rem;
   overflow: hidden;
   border-radius: 12px;
   box-shadow: var(--shadow);
 }
-
 
 .headshot {
   display: block;
