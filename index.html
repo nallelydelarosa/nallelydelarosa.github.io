@@ -1,806 +1,1067 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
- <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Nallely De La Rosa</title>
-  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Nallely De La Rosa is a PhD candidate in Social Psychology at New York University studying stereotypes, identity, opportunity, and institutional decision-making.">
+  <meta name="theme-color" content="#FCFAF7">
+
+  <title>Nallely De La Rosa | Social Psychology PhD Candidate</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    document.documentElement.classList.add('js');
+  </script>
+
   <style>
-  :root {
-  --primary: #000000;         /* true black for all text */
-  --secondary: #ffffff;       /* clean white background */
-  --accent: #c2185b;          /* deep bold pink */
-  --accent-light: #f8bbd0;    /* soft blush for hovers (optional) */
-  --neutral-light: #f4f4f4;   /* light gray for boxes/backgrounds */
-  --border: #e0e0e0;          /* clean light gray for dividers */
-   --nav-h: 5.5rem; /* fallback*/
+    :root {
+      --ink: #24182a;
+      --muted: #665d68;
+      --plum: #6e315c;
+      --plum-dark: #542345;
+      --mauve: #f1e7ee;
+      --parchment: #fcfaf7;
+      --surface: #ffffff;
+      --border: #e3dce1;
+      --focus: #1e5eb8;
+      --shadow: 0 16px 40px rgba(51, 29, 45, 0.09);
+      --radius: 1rem;
+      --content: 72rem;
+      --header-height: 4.75rem;
+    }
 
-}
-
-.quote-text {
-  text-align: center;
-  margin-top: 3rem;
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--primary);
-  max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
-}
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-height) + 1rem);
     }
 
     body {
-      font-family: "Work Sans", sans-serif;
-      font-size: 1.125rem;
       margin: 0;
-      padding: 0;
-      background: var(--secondary);
-      color: var(--primary);
-      line-height: 1.75;
+      background: var(--parchment);
+      color: var(--ink);
+      font-family: "Work Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 1rem;
+      line-height: 1.7;
+      text-rendering: optimizeLegibility;
     }
 
-  /* mobile-safe, fixed top nav */
-nav {
-  /* safe area + your horizontal padding */
-  padding: calc(0.6rem + env(safe-area-inset-top)) 2rem 0.6rem;
-
-  position: fixed;
-  top: 0;
-  width: 100%;
-  background: var(--accent-light);
-  border-bottom: 1px solid #ccc;
-  display: flex;
-  justify-content: center;
-  gap: 2rem;
-  z-index: 1000;
-  box-shadow: 0 2px 6px rgba(0,0,0,.1);
-
-  /* allow multi-line on small screens */
-  flex-wrap: wrap;
-
-  /* nicer wrapping */
-  box-sizing: border-box;
-  row-gap: .25rem;
-}
-
-/* make room for the fixed nav (DYNAMIC height via --nav-h) */
-body { padding-top: var(--nav-h); }
-
-@media (max-width: 600px) {
-  nav {
-    gap: .75rem 1rem;
-    padding: calc(.5rem + env(safe-area-inset-top)) 1rem .5rem;
-  }
-  nav a { font-size: 1rem; line-height: 1.2; white-space: nowrap; }
-}
-
-/* anchor jumps clear the nav dynamically */
-section[id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
-
-/* responsive media */
-img, video, iframe { max-width: 100%; height: auto; }
-
-/* avoid sideways scroll */
-html, body { overflow-x: hidden; }
-
-
-    nav a {
-      text-decoration: none;
-      color: var(--primary);
-      font-weight: 500;
-      transition: color 0.3s;
-      font-size: 1.1rem;
+    body.menu-open {
+      overflow: hidden;
     }
 
-    nav a:hover {
-      color: var(--accent-light);
-    }
-
-    header {
-      padding: 4rem 2rem 2rem;
-      text-align: center;
-    }
-nav a.active {
-  color: var(--accent);
-  font-weight: 600;
-}
-.section-title {
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--accent);
-  margin-bottom: 2rem;
-  text-align: center;
-}
-
-.tagline-image-section {
-  width: 100%;
-  max-width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: var(--secondary);
- padding: 2.5rem 1rem 1.5rem; /* LESS top padding */
-  margin-top: 0;
-  text-align: center;
-  box-sizing: border-box;
-}
-
-
-.tagline-text {
-  width: 100%;
-  max-width: 800px;
-  text-align: center;
-  padding: 0;
-  margin: 0 auto;
-}
-
-
-
-.tagline-sub {
-  font-size: 1.5rem;
-  font-style: italic;
-  margin-top: 0.5rem;
-  color: var(--primary);
-}
-
-    
-.headshot {
-  width: 200px;
-  height: 200px;
-  border-radius: 50%;
-  margin-top: 1rem;
-  border: 3px solid var(--accent);
-  object-fit: cover;
-}
-
-.name-heading {
-  margin-top: 1rem;
-  margin-bottom: 1rem;
-  font-size: 2.75rem; /* Bigger name */
-  font-weight: 700;
-  color: var(--accent);
-  text-align: center;
-}
-
-    main {
-      padding: 1rem;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-section {
-  padding: 4rem 1rem;
-  margin: 0 auto;
-  max-width: 900px;
-  text-align: center;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-
-section.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-section::before {
-  content: "";
-  display: block;
-  width: 100%;
-  height: 2px;
-  background-color: transparent;
-  margin-bottom: 2rem;
-  transition: background-color 0.4s ease;
-}
-
-section.visible::before {
-  background-color: var(--neutral-light);
-}
-
-nav a.active {
-  color: var(--accent);
-  font-weight: 600;
-}
-
-
-
-
-    h4 {
-      color: var(--accent);
-      text-align: left;
-      font-size: 1.2rem;
-    }
-
-    .values {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 2rem;
-      justify-content: center;
-    }
-
-    .value-box {
-      flex: 1 1 200px;
-      border-left: 4px solid var(--soft-yellow);
-      padding-left: 1rem;
-    }
-
-    .project-list {
-      border-top: 2px solid var(--border);
-      padding-top: 1rem;
-    }
-
-    .project {
-      margin-bottom: 1.5rem;
-      padding: 1rem;
-      background: #fafafa;
-      border-left: 3px solid var(--accent);
-      text-align: left;
-    }
-
-    .project h4 {
-      margin: 0 0 0.3rem;
-      font-weight: 600;
-    }
-
-    .edu-section, .research-grid {
-      display: flex;
-      gap: 2rem;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .edu-box, .research-box {
-      flex: 1 1 200px;
-      border: 1px solid #ddd;
-      padding: 1rem;
-      border-radius: 6px;
-      background-color: #fcfcfc;
-      text-align: left;
+    img {
+      display: block;
+      max-width: 100%;
     }
 
     a {
-      color: var(--accent);
+      color: var(--plum);
+      text-underline-offset: 0.2em;
+      text-decoration-thickness: 0.08em;
     }
 
-    button {
-      background-color: var(--accent);
-      color: white;
-      border: none;
-      padding: 0.75rem 1.25rem;
-      font-size: 1.1rem;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    a:hover {
+      color: var(--plum-dark);
     }
 
-    button:hover {
-      background-color: var(--accent-light);
-      transform: scale(1.05);
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 4px;
     }
 
-    .back-to-top {
+    h1,
+    h2,
+    h3 {
+      margin-top: 0;
+      color: var(--ink);
+      font-family: "Source Serif 4", Georgia, serif;
+      line-height: 1.12;
+    }
+
+    h1 {
+      margin-bottom: 0.7rem;
+      font-size: clamp(3rem, 7vw, 5.7rem);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+    }
+
+    h2 {
+      margin-bottom: 1rem;
+      font-size: clamp(2.1rem, 4vw, 3.15rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+    }
+
+    h3 {
+      margin-bottom: 0.65rem;
+      font-size: 1.45rem;
+      font-weight: 600;
+    }
+
+    p {
+      margin-top: 0;
+    }
+
+    .container {
+      width: min(calc(100% - 2.5rem), var(--content));
+      margin-inline: auto;
+    }
+
+    .skip-link {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--accent);
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 9999;
+      padding: 0.7rem 1rem;
+      border-radius: 0.5rem;
+      background: var(--ink);
       color: white;
-      border: none;
-      padding: 10px 14px;
-      border-radius: 50%;
-      font-size: 1.2rem;
-      cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      font-weight: 700;
+      transform: translateY(-180%);
+      transition: transform 160ms ease;
     }
-@media (max-width: 600px) {
-  .section-title {
-    font-size: 1.5rem;
-  }
-}
-.agency-image {
-  width: 250px;
-  height: auto;
-  display: block;
-  margin: 2rem auto 0.5rem;
-  border-radius: 8px;
-}
 
+    .skip-link:focus {
+      color: white;
+      transform: translateY(0);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      min-height: var(--header-height);
+      border-bottom: 1px solid rgba(110, 49, 92, 0.14);
+      background: rgba(252, 250, 247, 0.96);
+      backdrop-filter: blur(14px);
+    }
+
+    .header-inner {
+      min-height: var(--header-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .brand {
+      color: var(--ink);
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .site-nav ul {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.2vw, 2rem);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .site-nav a {
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .site-nav a:hover,
+    .site-nav a[aria-current="true"] {
+      color: var(--plum);
+    }
+
+    .nav-cv {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.6rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: 0.55rem;
+      background: var(--plum);
+      color: white !important;
+    }
+
+    .nav-cv:hover {
+      background: var(--plum-dark);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 2.9rem;
+      height: 2.9rem;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      border-radius: 0.6rem;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .menu-toggle svg {
+      width: 1.45rem;
+      height: 1.45rem;
+      stroke: currentColor;
+    }
+
+    main {
+      overflow: hidden;
+    }
+
+    section {
+      padding-block: clamp(4.5rem, 8vw, 7.5rem);
+    }
+
+    section[id] {
+      scroll-margin-top: calc(var(--header-height) + 1rem);
+    }
+
+    .hero {
+      padding-top: clamp(3.5rem, 8vw, 7rem);
+      padding-bottom: clamp(4rem, 7vw, 6rem);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.9fr);
+      align-items: center;
+      gap: clamp(3rem, 7vw, 6.5rem);
+    }
+
+    .eyebrow {
+      margin-bottom: 1.25rem;
+      color: var(--plum);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    .hero-statement {
+      max-width: 42rem;
+      margin-bottom: 1.15rem;
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: clamp(1.55rem, 3vw, 2.25rem);
+      line-height: 1.35;
+    }
+
+    .hero-summary {
+      max-width: 41rem;
+      margin-bottom: 2rem;
+      color: var(--muted);
+      font-size: 1.06rem;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 3.1rem;
+      align-items: center;
+      justify-content: center;
+      padding: 0.78rem 1.25rem;
+      border: 2px solid var(--plum);
+      border-radius: 0.55rem;
+      font-weight: 700;
+      line-height: 1.2;
+      text-decoration: none;
+      transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+    }
+
+    .button-primary {
+      background: var(--plum);
+      color: white;
+    }
+
+    .button-primary:hover {
+      background: var(--plum-dark);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .button-secondary {
+      background: transparent;
+      color: var(--plum);
+    }
+
+    .button-secondary:hover {
+      background: var(--mauve);
+      color: var(--plum-dark);
+      transform: translateY(-2px);
+    }
+
+    .portrait-frame {
+      position: relative;
+      width: min(100%, 30rem);
+      margin-inline: auto;
+    }
+
+    .portrait-frame::before {
+      content: "";
+      position: absolute;
+      right: -1.25rem;
+      bottom: -1.25rem;
+      z-index: -1;
+      width: 78%;
+      height: 78%;
+      border-radius: var(--radius);
+      background: var(--mauve);
+    }
+
+    .headshot {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      object-fit: cover;
+      object-position: center 24%;
+    }
+
+    .role-strip {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: rgba(241, 231, 238, 0.42);
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .role-item {
+      padding: 1.5rem clamp(1rem, 3vw, 2.2rem);
+    }
+
+    .role-item + .role-item {
+      border-left: 1px solid var(--border);
+    }
+
+    .role-label {
+      display: block;
+      margin-bottom: 0.15rem;
+      color: var(--plum);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .role-item a {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration-color: transparent;
+    }
+
+    .role-item a:hover {
+      color: var(--plum);
+      text-decoration-color: currentColor;
+    }
+
+    .section-heading {
+      max-width: 46rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .section-heading.centered {
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .section-heading p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .about {
+      background: var(--surface);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(14rem, 0.55fr) minmax(0, 1.45fr);
+      gap: clamp(2.5rem, 7vw, 6rem);
+    }
+
+    .about-label {
+      color: var(--plum);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .about-copy {
+      max-width: 48rem;
+      font-size: 1.08rem;
+    }
+
+    .about-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .research {
+      background: var(--parchment);
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .theme {
+      padding: clamp(1.5rem, 3vw, 2.1rem);
+      border-top: 3px solid var(--plum);
+      background: var(--surface);
+    }
+
+    .theme-number {
+      display: block;
+      margin-bottom: 1.5rem;
+      color: var(--plum);
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 2rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .theme p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .selected-work {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .work-card {
+      display: flex;
+      min-height: 21rem;
+      flex-direction: column;
+      padding: clamp(1.6rem, 3vw, 2.2rem);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--parchment);
+      box-shadow: 0 10px 24px rgba(51, 29, 45, 0.05);
+    }
+
+    .work-type {
+      margin-bottom: 1rem;
+      color: var(--plum);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .work-card p {
+      color: var(--muted);
+    }
+
+    .work-meta {
+      margin-top: -0.25rem;
+      margin-bottom: 1rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .card-link {
+      width: fit-content;
+      margin-top: auto;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .card-link::after {
+      content: "  →";
+    }
+
+    .policy {
+      background: var(--mauve);
+    }
+
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid rgba(110, 49, 92, 0.16);
+      border-radius: var(--radius);
+      background: rgba(110, 49, 92, 0.17);
+    }
+
+    .policy-card {
+      padding: clamp(1.6rem, 3vw, 2.15rem);
+      background: rgba(252, 250, 247, 0.92);
+    }
+
+    .policy-card p {
+      margin-bottom: 1rem;
+      color: var(--muted);
+    }
+
+    .policy-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-role {
+      color: var(--plum);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .methods-contact {
+      background: var(--surface);
+    }
+
+    .lower-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+      gap: clamp(3rem, 8vw, 7rem);
+    }
+
+    .method-list,
+    .contact-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .method-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem 1.5rem;
+    }
+
+    .method-list li {
+      position: relative;
+      padding-left: 1.25rem;
+    }
+
+    .method-list li::before {
+      content: "";
+      position: absolute;
+      top: 0.7em;
+      left: 0;
+      width: 0.46rem;
+      height: 0.46rem;
+      border-radius: 50%;
+      background: var(--plum);
+    }
+
+    .contact-panel {
+      padding-left: clamp(0rem, 3vw, 2.5rem);
+      border-left: 1px solid var(--border);
+    }
+
+    .contact-panel p {
+      color: var(--muted);
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .contact-list a {
+      font-weight: 700;
+    }
+
+    .site-footer {
+      padding-block: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .footer-inner p {
+      margin: 0;
+    }
+
+    .footer-tagline {
+      color: var(--plum);
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 1rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 62rem) {
+      :root {
+        --header-height: 4.25rem;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .js .site-nav {
+        display: none;
+      }
+
+      .js .site-nav.is-open {
+        display: block;
+      }
+
+      .site-nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        max-height: calc(100vh - var(--header-height));
+        overflow-y: auto;
+        border-bottom: 1px solid var(--border);
+        background: var(--parchment);
+        box-shadow: var(--shadow);
+      }
+
+      .site-nav ul {
+        width: min(calc(100% - 2.5rem), var(--content));
+        margin-inline: auto;
+        padding-block: 1rem 1.5rem;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .site-nav a {
+        display: block;
+        padding: 0.8rem 0;
+      }
+
+      .nav-cv {
+        width: fit-content;
+        margin-top: 0.4rem;
+        padding-inline: 1rem !important;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy {
+        order: 1;
+      }
+
+      .portrait-frame {
+        order: 2;
+        width: min(100%, 29rem);
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+
+      .theme-grid,
+      .policy-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .policy-grid {
+        gap: 1px;
+      }
+
+      .lower-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-panel {
+        padding-top: 2.5rem;
+        padding-left: 0;
+        border-top: 1px solid var(--border);
+        border-left: 0;
+      }
+    }
+
+    @media (max-width: 44rem) {
+      .container {
+        width: min(calc(100% - 1.5rem), var(--content));
+      }
+
+      section {
+        padding-block: 4rem;
+      }
+
+      .hero {
+        padding-top: 3rem;
+      }
+
+      .hero-summary {
+        font-size: 1rem;
+      }
+
+      .button-row {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .role-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .role-item + .role-item {
+        border-top: 1px solid var(--border);
+        border-left: 0;
+      }
+
+      .work-grid,
+      .method-list {
+        grid-template-columns: 1fr;
+      }
+
+      .work-card {
+        min-height: 0;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
   </style>
-
 </head>
 
 <body>
-  <nav>
-    <a href="#about">About Me</a>
-    <a href="#research">Research</a>
-    <a href="#portfolio">Portfolio</a>
-    <a href="#mentorship">Mentorship</a>
-    <a href="#resources">Resources</a>
-    <a href="#blog">Blog</a>
-    <a href="#cv">Resume/CV</a>
-    <a href="#contact">Contact</a>
-  </nav>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Nallely De La Rosa, return to top">Nallely De La Rosa</a>
 
-<section class="tagline-image-section visible">
-  <div class="tagline-text">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
+        <span class="sr-only">Open navigation menu</span>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+      </button>
 
-    <p class="tagline-sub">
-      Decentering the default to do more honest, human work.
-    </p>
-
-    <img src="your-headshot-1.jpg" alt="Nallely De La Rosa headshot" class="headshot">
-
-
-    <h1 class="name-heading">
-      Nallely De La Rosa
-    </h1>
-  </div>
-</section>
-
-  <main>
-<section id="about" class="visible">
- <h3 class="section-title">About Me</h3>
-  <p>Hi, I'm Nallely (/nah-yeh-lee/). I’m a Ph.D. student in Social Psychology at NYU, where I study how people perceive and respond to social inequalities.</p>
-
-  <button onclick="toggleBio()" id="toggleBioBtn"
-    style="background-color: var(--accent); color: white; border: none; padding: 8px 12px; margin-top: 1rem; cursor: pointer; border-radius: 5px;">
-    ▼ Read more about me
-  </button>
-
-  <div id="bioMore" style="display: none; margin-top: 1rem;">
-    <p>At NYU, I am a recipient of the Changemakers Center Leadership Fellowship, GSAS Dean’s Doctoral Fellowship, and MacCracken Fellowship. I earned my B.A. in Child and Adolescent Development from California State University Northridge (CSUN), where I conducted research in several labs focused on stereotyping, trauma, and intergroup dynamics. I’ve also trained with Dr. Mina Cikara’s Harvard Intergroup Neuroscience Lab and am currently a California State University Chancellor’s Doctoral Incentive Program (CDIP) Fellow, continuing my collaboration with Dr. Debbie Ma.</p>
-
-    <p>My academic work explores how social environments shape motivation, perception, and behavior, especially among marginalized communities. Recently, my research has focused on how stereotypes can unintentionally reinforce inequities and create tension within and between minoritized groups. A key aspect of my research is developing strategies for effectively communicating disparities and inequalities to minoritized groups in ways that inspire action.</p>
-
-    <p>Whether in the lab or applied settings, I’m driven by the belief that research should translate into impact.</p>
-  </div>
-</section>
-
-    
-<section id="approach">
-  <h3 class="section-title">My Approach</h3>
-  <p style="max-width: 700px; margin: 0 auto; color: var(--primary); text-align: center;">
-    Whether I’m conducting academic studies or exploring user experience through research, my work is grounded in a shared philosophy: that people deserve to fully recognize and reclaim their <strong>agency</strong>. I believe agency isn’t just about making choices — it’s about understanding the systems we navigate, finding our voice within them, and building the power to act with intention. This belief shapes how I study inequality, engage with communities, and design research that centers the lived experiences of others.
-  </p>
-
-<div class="agency-image-wrapper">
-  <img src="agency_image(3).png" alt="brain connecting to fist" class="agency-image">
-</div>
- 
-</section>
-
-
-
-
-<section id="research">
-  <h3 class="section-title">PhD Research</h3>
-  <p>I study stereotyping, prejudice, and social hierarchies, focusing on how socially accepted stereotypes influence identity, behavior, and inequality. My work spans multiple areas, including leadership perceptions, intergroup attitudes, face perception, social learning of bias, and health equity. A key aspect of my research is developing strategies for effectively communicating disparities and inequalities to minoritized groups in ways that inspire action.</p>
-  
-  <div class="research-grid">
-    <div class="research-box">
-      <h4>Perception</h4>
-      <p>I investigate how marginalized groups perceive and stereotype one another, particularly when stereotypes contain both positive and negative elements (mixed valence attitudes). While much of stereotype research focuses on overtly negative traits, socially accepted stereotypes may be equally, if not more, effective in maintaining inequality. My research explores: How do stereotypes held within marginalized communities shape intergroup perceptions and identity? When are group stereotypes internalized vs. resisted, and how does this impact behavior? How do social norms and system-justifying beliefs reinforce seemingly positive stereotypes?</p>
+      <nav class="site-nav" id="site-navigation" aria-label="Primary navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#work">Selected Work</a></li>
+          <li><a href="#policy">Policy Experience</a></li>
+          <li><a href="#methods">Methods</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a class="nav-cv" href="Nallely_De_La_Rosa_CV.pdf" target="_blank" rel="noopener">CV<span class="sr-only">, opens in a new tab</span></a></li>
+        </ul>
+      </nav>
     </div>
-    
-    <div class="research-box">
-      <h4>Aspirations</h4>
-      <p>I develop and test interventions that challenge stereotypic leadership beliefs among minoritized adolescents. Many young people hold rigid mental representations of leadership that exclude people who look like them, limiting their own aspirations. To address these questions, I helped design a leadership workshop aimed at breaking stereotypic beliefs and expanding leadership identity among racial and ethnic minority adolescents.Through this work, we have been able to collect data from and present to over 300 adolescents of color in NYC. </p>
-    </div>
-  </div>
-</section>
+  </header>
 
-    <section id="portfolio">
-      <h3 class="section-title">UX Portfolio</h3>
+  <main id="main-content">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">PhD Candidate in Social Psychology<br>New York University</p>
+          <h1 id="hero-title">Nallely De La Rosa</h1>
+          <p class="hero-statement">I study how social beliefs and institutional contexts shape identity, opportunity, and decision-making.</p>
+          <p class="hero-summary">My research examines how stereotypes and social environments influence what people perceive as possible, the choices they pursue, and how small differences in perception and decision-making can accumulate into unequal outcomes. I use experimental, quantitative, and computational methods, with emerging applications to technology, policy, and public decision-making.</p>
 
-      <h4>Projects</h4>
-      <div class="project-list">
-        <div class="project">
-          <h4>Spotify Collaboration Feature</h4>
-          <p><strong>Context:</strong> Final project in Fundamentals of UX course, NYU<br/>
-             <strong>Goal:</strong> Increase social connection through real-time, live music sharing<br/>
-             <strong>Role:</strong> UX Researcher + Designer<br/>
-             <strong>Highlights:</strong> Journey Maps, Wireframes, Personas, Ideation, and user research (qualitative interviews and usability testing)
-          </p>
-            <a href="https://docs.google.com/presentation/d/1fRAWsHrjBCnqE60aBsLivrosLCHOmsTeGN_fnvzljRQ/edit?usp=sharing" 
-     target="_blank" 
-     rel="noopener noreferrer">
-    View Slide Deck
-  </a>
+          <div class="button-row">
+            <a class="button button-primary" href="#research">Explore My Research</a>
+            <a class="button button-secondary" href="Nallely_De_La_Rosa_CV.pdf" target="_blank" rel="noopener">View My CV<span class="sr-only">, opens in a new tab</span></a>
+          </div>
         </div>
-     <div class="project">
-    <h4>Fostering Resilience through Leadership Identity</h4>
-    <p>
-      <strong>Context:</strong> Design Thinking Immersion Bootcamp, analogous<br/>
-      <strong>Goal:</strong> Apply design thinking principles to collaboratively address complex, community-rooted challenges<br/>
-      <strong>Role:</strong> UX Designer<br/>
-      <strong>Highlights:</strong> Facilitated ideation sessions, created low-fidelity prototypes, checked in regularly with stakeholders to align on goals, and presented a user-centered solution focused on youth leadership development
-  </p>
-  <a href="https://drive.google.com/file/d/19VtZ4dTADxzpp_srw5d8BMPqLtVHAnQT/view?usp=sharing" 
-     target="_blank" 
-     rel="noopener noreferrer">
-    View Prototype
-  </a>
-  </div>
-      </div>
 
-      <h4>Education &amp; Training</h4>
-      <div class="edu-section">
-        <div class="edu-box">
-          <h4>Theory</h4>
-          <p>My work is grounded in rigorous training in social psychology and human development, including courses on perception, identity, group dynamics, and behavior change. This foundation equips me with a deep understanding of how people make decisions, navigate social environments, and interpret experiences. I also draw on intersectional theory to understand how overlapping social identities (e.g., race, gender, class) shape people's needs, constraints, and perspectives.</p>
-        </div>
-        <div class="edu-box">
-          <h4>Applied</h4>
-          <p>My applied training includes design thinking, qualitative and quantitative research methods, empirical testing, and core UX research techniques such as user interviews, journey mapping, and usability testing. I’m experienced in translating complex human insights into actionable intervention recommendations and have collaborated on projects that address real-world, community-centered challenges.</p>
-        </div>
-        <div class="edu-box">
-          <h4>Quant Skills</h4>
-          <p>Trained in advanced quantitative methods, including multilevel modeling, supervised machine learning, natural language processing, and data visualization. I use these tools to analyze complex behavioral data and extract meaningful patterns from both structured and unstructured inputs.</p>
+        <div class="portrait-frame">
+          <img class="headshot" src="your-headshot-1.jpg" alt="Professional headshot of Nallely De La Rosa" width="800" height="1000">
         </div>
       </div>
     </section>
-<section id="mentorship">
-  <h3 class="section-title">Mentorship</h3>
-  <p>
-    As a research mentor, I work closely with a team of 5–10 undergraduate research assistants, providing hands-on experience that prepares them for their professional and academic goals. This includes training in data handling, in-person and online data collection, participant management, stimulus creation, data analysis, and research presentations. Outside the lab, I also mentor fellow first-gen students and peers pursuing careers in science and research.
-  </p>
 
-  <button onclick="togglePhilosophy()" id="toggleBtn" style="background-color: var(--accent); color: white; border: none; padding: 8px 12px; margin-top: 10px; cursor: pointer; border-radius: 5px;">
-    ▼ Read my Mentorship Philosophy Statement
-  </button>
+    <aside class="role-strip" aria-label="Current roles">
+      <div class="container role-grid">
+        <div class="role-item">
+          <span class="role-label">Graduate Researcher</span>
+          <a href="https://www.spamlabresearch.com/" target="_blank" rel="noopener">NYU Social Perception and Motivation Lab<span class="sr-only">, opens in a new tab</span></a>
+        </div>
+        <div class="role-item">
+          <span class="role-label">Graduate Intern</span>
+          <a href="https://www.spssi.org/index.cfm?fuseaction=page.viewPage&amp;pageID=2132&amp;nodeID=1" target="_blank" rel="noopener">SPSSI United Nations NGO Team<span class="sr-only">, opens in a new tab</span></a>
+        </div>
+      </div>
+    </aside>
 
-  <div id="philosophyText" style="display: none; margin-top: 1rem;">
-    <h4>Mentorship Philosophy Statement</h4>
-    <p>
-      I view mentorship as a vital component of my academic and professional journey. My approach to mentoring research assistants is grounded in the belief that each mentee brings a unique set of experiences, perspectives, and aspirations to the table...
-    </p>
-    <p>
-      <strong>Commitment to Diversity and Inclusion.</strong> I am committed to fostering diversity and inclusion within the lab. I recognize that diversity extends beyond race and gender to include factors such as first-generation college status, socioeconomic background, type of institution previously attended, and experience in non-research or applied work settings. I believe that these diverse perspectives and experiences are invaluable, as they bring fresh insights and enrich our research, ultimately broadening our understanding of the world and the impact of our work. My goal as a mentor is to ensure that every research assistant feels respected, heard, and valued. I actively seek to understand each mentee’s unique background and tailor my mentoring approach to meet their individual needs. This includes providing additional support and resources for those who may be navigating the complexities of research and academia for the first time. I am committed to creating a safe space where all mentees can ask questions, express their ideas, and pursue their interests without fear of judgment. Additionally, I view my role as a mentor as an opportunity to challenge and push back against the established norms within academia that often disadvantage or fail to represent the full spectrum of lived experiences. I also recognize that it is my responsibility to remain open to feedback and criticism, especially when I am not fully living up to these values, so that I can continuously improve and better support my mentees.
-      <strong>Supporting Academic and Professional Growth.</strong> I understand that research assistants are students first, with academic responsibilities and personal commitments that must be balanced alongside their research work. I emphasize the importance of time management and prioritize flexibility in our work schedules to accommodate their academic needs. My mentorship is designed to complement their academic journey, providing them with valuable research experience while also supporting their success in their coursework and other endeavors. In our lab, I encourage research assistants to set personal and professional goals, whether they are interested in pursuing graduate school, gaining skills for a specific career path, or simply exploring the field of research. I am committed to providing guidance, feedback, and opportunities for skill development that align with these goals. This may include offering feedback on personal statements or CVs, discussing career paths in research and beyond, and developing soft skills such as public speaking or scientific writing.
-      <strong>Fostering Independence and Collaboration.</strong> I believe that effective mentorship involves a balance of guidance and independence. I aim to equip my mentees with the tools and knowledge they need to succeed while also encouraging them to take ownership of their work and develop their own research interests. I foster a collaborative lab environment where research assistants are encouraged to share ideas, work together, and learn from each other. Additionally, I am open to and actively encourage my mentees to pursue project lead roles, such as applying for the NYU Dean's Undergraduate Research Fund. I am committed to supporting them throughout the entire application process, from developing a research proposal to navigating the submission requirements, ensuring they have the confidence and resources needed to succeed in these leadership opportunities.
-       <strong>Continuous Learning and Improvement.</strong> Mentorship is a dynamic process, and I am committed to continuously reflecting on and improving my mentoring practices. I seek feedback from my mentees to ensure that I am meeting their needs and helping them achieve their goals. My ultimate aim is to be a mentor who not only supports my research assistants in their current roles but also helps them build a strong foundation for their future academic and professional success.
-    </p>
-  </div>
-</section>
-
-
-<section id="resources">
-  <h3 class="section-title">Resources</h3>
-  <p>These resources are here to support students and aspiring researchers in organizing, designing, and navigating their research journey.</p>
-
-  <button onclick="toggleResources()" id="toggleResourcesBtn" style="background-color: var(--accent); color: white; border: none; padding: 8px 12px; margin-top: 10px; cursor: pointer; border-radius: 5px;">
-  ▼ View Research Resources
-  </button>
-
-  <div id="resourceContent" style="display: none; margin-top: 1rem;">
-    <p><strong>Building Your Research Skills</strong></p>
-    <ul>
-      <li>
-        <strong><a href="https://www.youtube.com/watch?v=LnJ9Hc9SRzY" target="_blank">Zotero for Literature Reviews</a>:</strong>
-        Zotero is a reference manager that makes literature reviews more efficient. You are able to download all your journal articles in one place, organize by folders, share with others, and even highlight and take notes directly on the paper. Plus, it is free to use!
-      </li>
-      <li>
-        <strong><a href="https://nyu.qualtrics.com" target="_blank">Qualtrics for Surveying</a>:</strong>
-        Gain insights into survey design, data collection, and analysis using NYU’s Qualtrics platform.
-      </li>
-      <li>
-        <strong><a href="https://about.citiprogram.org/en/universities/new-york-university-nyu/" target="_blank">CITI for Ethics Training</a>:</strong>
-        Access comprehensive ethics training through NYU’s CITI Program, covering various aspects to ensure ethical research practices. This training is often a requirement when you are involved in a research project involving human subjects as participants.
-      </li>
-      <li>
-        <strong>Graphic Design Tools & Tutorials for Creating Stimuli:</strong>
-        As a vision and perception lab, we often have visual components in our studies. This is especially true for our eye-tracking studies. In this workshop, we discuss how to leverage tools such as image databases, AI, Photoshop, and Canva in order to create stimuli for perception research.<br/>
-        <a href="#" target="_blank">Lab Meeting Recording of Workshop</a><br/>
-        <a href="#" target="_blank">Slideshow with Links</a>
-      </li>
-    </ul>
-
-    <p><strong>Application Process</strong></p>
-    <ul>
-      <li><strong>Organization:</strong><br/>
-        <a href="#" target="_blank">Application Organization Excel</a><br/>
-        <a href="#" target="_blank">Letter of Recommendation Organization Excel</a>
-      </li>
-      <li><strong>Creating a Curriculum Vitae:</strong><br/>
-        <a href="#" target="_blank">Overview Presentation</a><br/>
-        <a href="#" target="_blank">CV Worksheet + Resources (CV Examples, Tutorials, etc.)</a>
-      </li>
-      <li><strong>Statement of Purpose:</strong><br/>
-        <a href="https://gradschool.cornell.edu/admissions/prepare/statement-of-purpose/" target="_blank">Overview from Cornell's Graduate School</a><br/>
-        <a href="https://oge.mit.edu/graddiversity/wp-content/uploads/sites/4/2021/04/Statement-of-Purpose-Criteria.pdf" target="_blank">Success Criteria Guide from MIT</a>
-      </li>
-      <li><strong>Research Statement:</strong><br/>
-        <a href="https://gradschool.cornell.edu/admissions/prepare/research-statement/" target="_blank">Overview from Cornell's Graduate School</a><br/>
-        <a href="https://www.cmu.edu/gradschool/documents-fellowships/brief-guide-research-statement.pdf" target="_blank">Brief Overview from Carnegie Mellon University</a><br/>
-        <a href="https://grad.ncsu.edu/wp-content/uploads/2020/10/PersonalStatementTips.pdf" target="_blank">Tips from NC State University</a>
-      </li>
-      <li><strong>Summer Research and Training Opportunities:</strong><br/>
-        <a href="#" target="_blank">Summer Research & Training Opportunities</a><br/>
-        <a href="#" target="_blank">Post-Bacc/Lab Manager Opportunities</a>
-      </li>
-    </ul>
-
-    <p><strong>Other Resources</strong></p>
-    <ul>
-      <li>
-        <strong><a href="https://www.cientificolatino.com/" target="_blank">Científico Latino</a>:</strong>
-        Científico Latino, LLC aims to promote an environment of inclusivity in STEM and increase the number of scientists from minoritized backgrounds in higher education through mentorship, open-access resources, and professional development opportunities.
-      </li>
-      <li>
-        <strong><a href="https://www.nyu.edu/students/student-information-and-resources.html" target="_blank">NYU Student Resources</a>:</strong>
-        University-wide services for research, wellness, and professional development.
-      </li>
-    </ul>
-  </div>
-</section>
-
-<section id="blog" class="visible">
-  <h3 class="section-title">Blog</h3>
-  <p class="section-paragraph">
-    I occasionally use my blog to share what’s on my mind — usually around being first-gen, navigating graduate school, and challenging the systems I move through. These pieces live outside traditional academic writing — grounded in reflection, critique, and lived experience.
-  </p>
-
-  <p style="text-align: center; margin-top: 1.5rem;">
-    <a href="https://nallely.substack.com" target="_blank" 
-       style="font-weight: 600; color: var(--accent); text-decoration: underline;">
-      Read my latest posts on Substack →
-    </a>
-  </p>
-</section>
-
-
-<section id="cv">
-  <h3 class="section-title">Resume / CV</h3>
-
-  <button onclick="toggleResume()" id="toggleResumeBtn"
-          aria-controls="resumeContent" aria-expanded="false"
-          style="background-color: var(--accent); color: white; border: none; padding: 8px 12px; margin: 10px 5px 0 0; cursor: pointer; border-radius: 5px;">
-    View Resume
-  </button>
-
-  <button onclick="toggleCV()" id="toggleCVBtn"
-          aria-controls="cvContent" aria-expanded="false"
-          style="background-color: var(--accent); color: white; border: none; padding: 8px 12px; margin-top: 10px; cursor: pointer; border-radius: 5px;">
-    View CV
-  </button>
-
-  <!-- Resume Content with Embedded Viewer -->
-  <div id="resumeContent" style="display:none; margin-top:1rem;">
-    <p><strong>Resume</strong></p>
-    <p>You can view the resume below or download the PDF version.</p>
-
-    <object data="resume_2.pdf" type="application/pdf" width="100%" height="600"
-            style="border:1px solid #ccc; border-radius:8px;">
-      <p>PDF preview isn’t supported in this browser.
-        <a href="resume_2.pdf" target="_blank" rel="noopener">Open Resume (PDF)</a>
-      </p>
-    </object>
-
-    <a href="resume_2.pdf" download>
-      <button style="margin-top:10px; background-color: var(--accent); color:white; border:none; padding:8px 12px; border-radius:5px;">
-        Download Resume (PDF)
-      </button>
-    </a>
-  </div>
-
-  <!-- CV Content with Embedded Viewer -->
-  <div id="cvContent" style="display:none; margin-top:1rem;">
-    <p><strong>Curriculum Vitae</strong></p>
-    <p>You can view the full academic CV below or download the PDF version.</p>
-
-    <object data="Nallely_De_La_Rosa_CV (42).pdf" type="application/pdf" width="100%" height="600"
-            style="border:1px solid #ccc; border-radius:8px;">
-      <p>PDF preview isn’t supported in this browser.
-        <a href="Nallely_De_La_Rosa_CV (42).pdf" target="_blank" rel="noopener">Open CV (PDF)</a>
-      </p>
-    </object>
-
-    <a href="Nallely_De_La_Rosa_CV (42).pdf" download>
-      <button style="margin-top:10px; background-color:#ff9f1c; color:white; border:none; padding:8px 12px; border-radius:5px;">
-        Download CV (PDF)
-      </button>
-    </a>
-  </div>
-</section>
-
-<script>
-  function show(el)  { el.style.display = 'block'; }
-  function hide(el)  { el.style.display = 'none'; }
-  function setExpanded(btn, val){ btn.setAttribute('aria-expanded', String(val)); }
-
-  function toggleResume() {
-    const resume = document.getElementById('resumeContent');
-    const cv     = document.getElementById('cvContent');
-    const rBtn   = document.getElementById('toggleResumeBtn');
-    const cBtn   = document.getElementById('toggleCVBtn');
-
-    if (resume.style.display === 'none' || resume.style.display === '') {
-      show(resume); hide(cv);
-      setExpanded(rBtn, true);  setExpanded(cBtn, false);
-    } else {
-      hide(resume); setExpanded(rBtn, false);
-    }
-  }
-
-  function toggleCV() {
-    const resume = document.getElementById('resumeContent');
-    const cv     = document.getElementById('cvContent');
-    const rBtn   = document.getElementById('toggleResumeBtn');
-    const cBtn   = document.getElementById('toggleCVBtn');
-
-    if (cv.style.display === 'none' || cv.style.display === '') {
-      show(cv); hide(resume);
-      setExpanded(cBtn, true);  setExpanded(rBtn, false);
-    } else {
-      hide(cv); setExpanded(cBtn, false);
-    }
-  }
-</script>
-
-   
-</main> <!-- ✅ close the main tag here -->
- 
-    <section id="contact">
-      <h3 class="section-title">Contact</h3>
-      <p>📧 nallelyrosa [at] nyu [dot] edu</p>
-      <p>🔗 Let's connect! <a href="https://www.linkedin.com/in/nallelydelarosa" target="_blank">LinkedIn</a></p>
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div>
+          <p class="about-label">About</p>
+          <h2 id="about-title">Research grounded in social psychology</h2>
+        </div>
+        <div class="about-copy">
+          <p>I am a PhD candidate in social psychology at New York University, where I work in the Social Perception and Motivation Lab with Dr. Emily Balcetis. My research examines how stereotypes, identity, and social environments shape agency, belonging, and perceptions of opportunity.</p>
+          <p>My broader research program focuses on the cognitive reproduction of inequality: how social beliefs become embedded in everyday perceptions and decisions, and how those processes can reinforce unequal outcomes across people and institutions. I am increasingly interested in how this research can inform policy, technology, and institutional decision-making.</p>
+          <p>Before beginning my doctoral training, I conducted research on stereotyping and intergroup prejudice, child and adolescent health, and the social learning of group attitudes at California State University Northridge and Harvard University.</p>
+        </div>
+      </div>
     </section>
 
-    <section id="credit">
-      <p style="text-align: center; font-size: 0.85rem; color: #888; margin-top: 3rem;">
-        Website Design and Programming by: Nallely De La Rosa
-      </p>
+    <section class="research" id="research" aria-labelledby="research-title">
+      <div class="container">
+        <div class="section-heading centered">
+          <p class="eyebrow">My Research Program</p>
+          <h2 id="research-title">The Cognitive Reproduction of Inequality</h2>
+          <p>I investigate how social beliefs and environments shape identity, agency, and decision-making, and how these processes can become embedded in institutions and technologies.</p>
+        </div>
+
+        <div class="theme-grid">
+          <article class="theme">
+            <span class="theme-number" aria-hidden="true">01</span>
+            <h3>Stereotypes, Identity, and Agency</h3>
+            <p>I examine how group-based expectations shape identity and behavior, especially when stereotypes appear positive, socially acceptable, or difficult to recognize as restrictive.</p>
+          </article>
+
+          <article class="theme">
+            <span class="theme-number" aria-hidden="true">02</span>
+            <h3>Belonging, Leadership, and Aspirations</h3>
+            <p>I study how beliefs about leadership and ability influence who sees themselves as belonging in consequential roles and pursuing ambitious goals.</p>
+          </article>
+
+          <article class="theme">
+            <span class="theme-number" aria-hidden="true">03</span>
+            <h3>Institutions, Policy, and Technology</h3>
+            <p>I explore how psychological processes become embedded in institutional decisions and technologies, and how evidence can inform more reliable and agency-preserving systems.</p>
+          </article>
+        </div>
+      </div>
     </section>
 
+    <section class="selected-work" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Selected Work</p>
+          <h2 id="work-title">Research, policy, and public analysis</h2>
+          <p>Selected work across peer-reviewed research, ongoing scholarship, policy translation, and social commentary.</p>
+        </div>
 
-<script>
-  /* ---------------------------------------------
-   * Toggle functions (unchanged)
-   * ------------------------------------------- */
-  function togglePhilosophy() {
-    const text = document.getElementById("philosophyText");
-    const btn = document.getElementById("toggleBtn");
-    if (text.style.display === "none") {
-      text.style.display = "block";
-      btn.textContent = "▲ Hide Mentorship Philosophy Statement";
-    } else {
-      text.style.display = "none";
-      btn.textContent = "▼ Read my Mentorship Philosophy Statement";
+        <div class="work-grid">
+          <article class="work-card">
+            <p class="work-type">Peer-Reviewed Research</p>
+            <h3>Challenging Fixed Mindsets Fosters Belonging in Leadership among Adolescents from Historically Excluded Groups</h3>
+            <p>This research examines whether challenging rigid beliefs about leadership can strengthen leadership identity and belonging among adolescents from historically excluded groups.</p>
+            <a class="card-link" href="https://doi.org/10.1080/15298868.2026.2682150" target="_blank" rel="noopener">Read the article<span class="sr-only">, opens in a new tab</span></a>
+          </article>
+
+          <article class="work-card">
+            <p class="work-type">Ongoing Doctoral Research</p>
+            <h3>The Internalization of Benevolent Stereotypes</h3>
+            <p>My current research examines why positive-sounding stereotypes can be difficult to recognize as restrictive and how these beliefs may shape identity, perceived agency, and aspirations.</p>
+            <a class="card-link" href="#research">View the research overview</a>
+          </article>
+
+          <article class="work-card">
+            <p class="work-type">Policy Brief</p>
+            <h3>Supporting Youth Participation Through Psychological Belonging</h3>
+            <p>This brief examines how psychological belonging can support meaningful youth participation in public and institutional decision-making. It was submitted in response to a call for input from the United Nations Office of the High Commissioner for Human Rights.</p>
+            <a class="card-link" href="https://osf.io/8zm6x/files/5x8j2" target="_blank" rel="noopener">Read the policy brief<span class="sr-only">, opens in a new tab</span></a>
+          </article>
+
+          <article class="work-card">
+            <p class="work-type">Social Commentary</p>
+            <h3>ICE’s Appearance-Based Policing Endangers Everyone</h3>
+            <p class="work-meta">Published September 10, 2025</p>
+            <p>Human perception is unreliable. This essay examines what happens when appearance-based judgments are given legal force, with the harshest consequences falling on people of color.</p>
+            <a class="card-link" href="https://nallely.substack.com/p/ices-appearance-based-policing-endangers" target="_blank" rel="noopener">Read the essay<span class="sr-only">, opens in a new tab</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="policy" id="policy" aria-labelledby="policy-title">
+      <div class="container">
+        <div class="section-heading centered">
+          <p class="eyebrow">Applied Experience</p>
+          <h2 id="policy-title">Research Translation and Policy Experience</h2>
+          <p>I translate psychological research into policy briefs, stakeholder programming, and public-facing recommendations.</p>
+        </div>
+
+        <div class="policy-grid">
+          <article class="policy-card">
+            <h3><a href="https://www.spssi.org/index.cfm?fuseaction=page.viewPage&amp;pageID=2132&amp;nodeID=1" target="_blank" rel="noopener">SPSSI United Nations NGO Team<span class="sr-only">, opens in a new tab</span></a></h3>
+            <p class="policy-role">Graduate Intern</p>
+            <p>I contribute to the Anti-Racism and LGBTQ+ Committees and support the translation of psychological research into international policy conversations.</p>
+          </article>
+
+          <article class="policy-card">
+            <h3><a href="https://psychologycoalitionun.org/" target="_blank" rel="noopener">Psychology Coalition at the United Nations<span class="sr-only">, opens in a new tab</span></a></h3>
+            <p class="policy-role">General Co-Chair, 2026 Youth Forum In-Person Event</p>
+            <p>I help coordinate programming focused on psychology, youth leadership, and social change.</p>
+          </article>
+
+          <article class="policy-card">
+            <h3>Health Rights Initiative</h3>
+            <p class="policy-role">Policy Research and Data Analysis</p>
+            <p>I conducted data analysis and prepared a policy report on health documentation in immigration detention contexts as a global human rights issue. The report is available upon request.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="methods-contact" id="methods" aria-labelledby="methods-title">
+      <div class="container lower-grid">
+        <div>
+          <div class="section-heading">
+            <p class="eyebrow">Methods and Training</p>
+            <h2 id="methods-title">A multi-method research toolkit</h2>
+            <p>My training spans experimental social psychology, intergroup relations, developmental research, human-centered methods, and computational analysis.</p>
+          </div>
+
+          <ul class="method-list">
+            <li>Experimental and survey research</li>
+            <li>Quantitative modeling and psychometrics</li>
+            <li>Longitudinal and multilevel analysis</li>
+            <li>Natural language processing</li>
+            <li>Supervised machine learning</li>
+            <li>Qualitative interviews and usability testing</li>
+            <li>Data visualization and research communication</li>
+            <li>Eye tracking, EEG/ERP, and fMRI research training</li>
+          </ul>
+        </div>
+
+        <div class="contact-panel" id="contact">
+          <p class="eyebrow">Contact</p>
+          <h2>Let’s connect</h2>
+          <p>I welcome conversations related to social cognition, inequality, youth participation, policy translation, and responsible approaches to institutional and technological decision-making.</p>
+
+          <ul class="contact-list">
+            <li><span class="contact-email">nallelyrosa (@) nyu (dot) edu</span></li>
+            <li><a href="https://www.linkedin.com/in/nallelydelarosa" target="_blank" rel="noopener">LinkedIn<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://scholar.google.com/citations?user=IpU-uWAAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="https://nallely.substack.com/" target="_blank" rel="noopener">Substack<span class="sr-only">, opens in a new tab</span></a></li>
+            <li><a href="Nallely_De_La_Rosa_CV.pdf" target="_blank" rel="noopener">Curriculum Vitae<span class="sr-only">, opens in a new tab</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="current-year">2026</span> Nallely De La Rosa</p>
+      <p class="footer-tagline">Researching how social beliefs become consequential.</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const navigation = document.querySelector('.site-nav');
+    const menuText = menuButton.querySelector('.sr-only');
+    const navLinks = [...document.querySelectorAll('.site-nav a[href^="#"]')];
+    const sections = [...document.querySelectorAll('main section[id]')];
+
+    function closeMenu() {
+      navigation.classList.remove('is-open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuText.textContent = 'Open navigation menu';
+      document.body.classList.remove('menu-open');
     }
-  }
 
-  function toggleResources() {
-    const content = document.getElementById("resourceContent");
-    const btn = document.getElementById("toggleResourcesBtn");
-    if (content.style.display === "none") {
-      content.style.display = "block";
-      btn.textContent = "▲ Hide Research Resources";
-    } else {
-      content.style.display = "none";
-      btn.textContent = "▼ View Research Resources";
-    }
-  }
+    menuButton.addEventListener('click', () => {
+      const willOpen = !navigation.classList.contains('is-open');
+      navigation.classList.toggle('is-open', willOpen);
+      menuButton.setAttribute('aria-expanded', String(willOpen));
+      menuText.textContent = willOpen ? 'Close navigation menu' : 'Open navigation menu';
+      document.body.classList.toggle('menu-open', willOpen);
+    });
 
-  function toggleResume() {
-    const resume = document.getElementById("resumeContent");
-    const btn = document.getElementById("toggleResumeBtn");
-    if (resume.style.display === "none") {
-      resume.style.display = "block";
-      btn.textContent = "Hide Resume";
-    } else {
-      resume.style.display = "none";
-      btn.textContent = "View Resume";
-    }
-  }
+    navLinks.forEach((link) => link.addEventListener('click', closeMenu));
 
-  function toggleCV() {
-    const cv = document.getElementById("cvContent");
-    const btn = document.getElementById("toggleCVBtn");
-    if (cv.style.display === "none") {
-      cv.style.display = "block";
-      btn.textContent = "Hide CV";
-    } else {
-      cv.style.display = "none";
-      btn.textContent = "View CV";
-    }
-  }
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 992) closeMenu();
+    });
 
-  function toggleBio() {
-    const content = document.getElementById("bioMore");
-    const btn = document.getElementById("toggleBioBtn");
-    if (content.style.display === "none") {
-      content.style.display = "block";
-      btn.textContent = "▲ Show less";
-    } else {
-      content.style.display = "none";
-      btn.textContent = "▼ Read more about me";
-    }
-  }
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeMenu();
+    });
 
-  /* ---------------------------------------------
-   * Dynamic nav height → sets CSS var --nav-h
-   * so body padding & anchor offsets always match
-   * ------------------------------------------- */
-  function setNavOffsets() {
-    const nav = document.querySelector('nav');
-    if (!nav) return;
-    // actual nav height in pixels
-    const h = nav.offsetHeight;
-    // small buffer to avoid overlap flicker
-    const pad = h + 6;
-    document.documentElement.style.setProperty('--nav-h', pad + 'px');
-  }
-
-  // Recalculate on load, resize, and when fonts finish loading
-  window.addEventListener('load', setNavOffsets);
-  window.addEventListener('resize', setNavOffsets);
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(setNavOffsets);
-  }
-
-  /* ---------------------------------------------
-   * Section fade-in + active nav highlight
-   * (uses dynamic --nav-h for scroll math)
-   * ------------------------------------------- */
-  document.addEventListener("DOMContentLoaded", () => {
-    // 1) Fade-in sections
-    const allSections = document.querySelectorAll("section:not(.visible)");
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          navLinks.forEach((link) => {
+            const active = link.getAttribute('href') === `#${entry.target.id}`;
+            if (active) {
+              link.setAttribute('aria-current', 'true');
+            } else {
+              link.removeAttribute('aria-current');
+            }
+          });
+        });
+      }, {
+        rootMargin: '-30% 0px -60% 0px',
+        threshold: 0
       });
-    }, { threshold: 0.1 });
-    allSections.forEach(section => observer.observe(section));
 
-    // 2) Active link highlighting in nav
-    const navLinks = document.querySelectorAll("nav a");
-
-    function cssNavHeight() {
-      // Read the dynamic CSS variable --nav-h as a float (pixels)
-      const v = getComputedStyle(document.documentElement)
-                  .getPropertyValue('--nav-h').trim();
-      const n = parseFloat(v);
-      return Number.isFinite(n) ? n : 88; // fallback ~5.5rem
+      sections.forEach((section) => observer.observe(section));
     }
 
-    function updateActiveLink() {
-      let current = "";
-      const scrollY = window.scrollY;
-      const offset = cssNavHeight() + 20; // slight extra buffer
-
-      document.querySelectorAll("section[id]").forEach(section => {
-        const sectionTop = section.offsetTop - offset;
-        const sectionBottom = sectionTop + section.offsetHeight;
-        if (scrollY >= sectionTop && scrollY < sectionBottom) {
-          current = section.getAttribute("id");
-        }
-      });
-
-      navLinks.forEach(link => {
-        link.classList.remove("active");
-        if (link.getAttribute("href") === "#" + current) {
-          link.classList.add("active");
-        }
-      });
-    }
-
-    window.addEventListener("scroll", updateActiveLink, { passive: true });
-    // Make sure offsets are correct before first run
-    setNavOffsets();
-    updateActiveLink();
-  });
-</script>
-
-
-<button class="back-to-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' });">↑</button>
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
-
